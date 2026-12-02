@@ -23,7 +23,16 @@ const modalClose = document.querySelector(".modal-close");
 
 document.querySelectorAll(".play[data-video]").forEach((button) => {
   button.addEventListener("click", () => {
+    videoModal?.classList.remove("reel-mode");
     videoFrame.src = `https://www.youtube-nocookie.com/embed/${button.dataset.video}?autoplay=1&rel=0`;
+    if (typeof videoModal.showModal === "function") videoModal.showModal();
+  });
+});
+
+document.querySelectorAll(".reel-card").forEach((card) => {
+  card.querySelector("button").addEventListener("click", () => {
+    videoModal?.classList.add("reel-mode");
+    videoFrame.src = `https://www.instagram.com/reel/${card.dataset.reel}/embed/captioned`;
     if (typeof videoModal.showModal === "function") videoModal.showModal();
   });
 });
@@ -31,6 +40,7 @@ document.querySelectorAll(".play[data-video]").forEach((button) => {
 function closeVideoModal() {
   if (videoModal?.open) videoModal.close();
   videoFrame.src = "";
+  videoModal?.classList.remove("reel-mode");
 }
 
 modalClose?.addEventListener("click", closeVideoModal);
