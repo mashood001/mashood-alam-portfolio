@@ -582,6 +582,32 @@ footer { background:var(--ink); color:white; padding:100px 4vw 28px; }
   .short-grid { grid-template-columns:1fr; gap:18px; max-width:360px; }
   .instagram-frame, .instagram-link-card { height:420px; }
   .reel-card { min-height:0; height:auto; max-height:none; }
+  .reel-card button {
+    left:auto;
+    top:12px;
+    right:12px;
+    width:48px;
+    height:48px;
+    transform:none;
+  }
+  .reel-card button:hover { transform:scale(1.06) rotate(-5deg); }
+  .project-media .play {
+    top:12px;
+    right:12px;
+    width:48px;
+    height:48px;
+  }
+  .project-index {
+    top:12px;
+    left:12px;
+    width:auto;
+    min-width:46px;
+    height:46px;
+    padding:0 10px;
+    border-radius:6px;
+    background:rgba(0,0,0,.78);
+    white-space:nowrap;
+  }
   footer { padding:70px 5vw 24px; }
   .footer-top h2 { margin-bottom:70px; }
 }
@@ -589,13 +615,39 @@ footer { background:var(--ink); color:white; padding:100px 4vw 28px; }
 @media (max-width: 480px) {
   .short-grid { grid-template-columns:1fr; max-width:310px; }
   .reel-card { min-height:0; height:auto; aspect-ratio:9/16; }
+  .reel-card button {
+    left:auto;
+    top:12px;
+    right:12px;
+    width:48px;
+    height:48px;
+    transform:none;
+  }
+  .reel-card button:hover { transform:scale(1.06) rotate(-5deg); }
   .work-grid { gap:44px 0; }
   .project-media, .project-large .project-media { height:auto; aspect-ratio:16/9; }
+  .project-media .play {
+    top:12px;
+    right:12px;
+    width:48px;
+    height:48px;
+  }
+  .project-index {
+    top:12px;
+    left:12px;
+    width:auto;
+    min-width:46px;
+    height:46px;
+    padding:0 10px;
+    border-radius:6px;
+    background:rgba(0,0,0,.78);
+    white-space:nowrap;
+  }
   .media-title { font-size:42px; }
   .project-meta h3 { max-width:70%; }
-  .hero h1 { font-size:clamp(54px,16vw,76px); }
+  .hero h1 { font-size:clamp(52px,15vw,72px); }
   .hero-bottom p { max-width:210px; }
-  .identity { top:-88px; }
+  .identity { top:-62px; }
   .contact-links { margin:-40px 0 60px; }
   .contact-links a, .contact-links button { width:100%; justify-content:space-between; }
 }
