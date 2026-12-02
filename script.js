@@ -37,3 +37,13 @@ modalClose?.addEventListener("click", closeVideoModal);
 videoModal?.addEventListener("click", (event) => {
   if (event.target === videoModal) closeVideoModal();
 });
+
+document.querySelectorAll(".copy-discord").forEach((button) => {
+  button.addEventListener("click", async () => {
+    await navigator.clipboard?.writeText(button.dataset.copy);
+    button.firstChild.textContent = "Copied: edit.mashood ";
+    setTimeout(() => {
+      button.firstChild.textContent = "Discord: edit.mashood ";
+    }, 1800);
+  });
+});
