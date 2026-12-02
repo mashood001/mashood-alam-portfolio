@@ -17,9 +17,23 @@ document.querySelectorAll("a, button, .service").forEach((element) => {
   element.addEventListener("mouseleave", () => cursor?.classList.remove("active"));
 });
 
-document.querySelectorAll(".play").forEach((button) => {
+const videoModal = document.querySelector("#video-modal");
+const videoFrame = document.querySelector("#video-frame");
+const modalClose = document.querySelector(".modal-close");
+
+document.querySelectorAll(".play[data-video]").forEach((button) => {
   button.addEventListener("click", () => {
-    button.classList.toggle("playing");
-    button.querySelector("span").textContent = button.classList.contains("playing") ? "Ⅱ" : "▶";
+    videoFrame.src = `https://www.youtube-nocookie.com/embed/${button.dataset.video}?autoplay=1&rel=0`;
+    if (typeof videoModal.showModal === "function") videoModal.showModal();
   });
+});
+
+function closeVideoModal() {
+  if (videoModal?.open) videoModal.close();
+  videoFrame.src = "";
+}
+
+modalClose?.addEventListener("click", closeVideoModal);
+videoModal?.addEventListener("click", (event) => {
+  if (event.target === videoModal) closeVideoModal();
 });
