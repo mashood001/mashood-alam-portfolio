@@ -649,6 +649,13 @@ footer { background:var(--ink); color:white; padding:100px 4vw 28px; }
   }
   footer { padding:70px 5vw 24px; }
   .footer-top h2 { margin-bottom:70px; }
+  .footer-top .headline-fit {
+    display:block;
+    width:100%;
+    font-size:clamp(36px,9vw,54px);
+    letter-spacing:-.05em;
+    white-space:nowrap;
+  }
 }
 
 @media (max-width: 480px) {
@@ -706,10 +713,16 @@ footer { background:var(--ink); color:white; padding:100px 4vw 28px; }
   .service:hover { padding:0 6px; }
   .footer-top h2 {
     max-width:100%;
-    font-size:clamp(32px,10.5vw,46px);
+    font-size:clamp(30px,9vw,40px);
     line-height:.94;
     letter-spacing:-.055em;
-    overflow-wrap:anywhere;
+    overflow:visible;
+  }
+  .footer-top .headline-fit {
+    width:100%;
+    font-size:clamp(24px,8.5vw,36px);
+    letter-spacing:-.045em;
+    white-space:nowrap;
   }
   .contact-links { margin:-40px 0 60px; }
   .contact-links a, .contact-links button { width:100%; justify-content:space-between; }
